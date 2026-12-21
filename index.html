@@ -347,24 +347,27 @@ div.search{background:white;color:#526b84}
 .list .row{gap:10px;padding:10px 12px;min-height:72px}
 .parcel{stroke-width:1.7;color:#285377}
 
-.rowTitle,.rowMeta{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rowTitle{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .boxNo{font:700 17px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:.1px;color:var(--deep);overflow-wrap:anywhere}
-.rowMeta{align-items:center;margin-top:4px;font-size:12px;font-weight:400;line-height:1.4;color:#516981}
-
-.shipment{min-width:0;display:flex;flex-wrap:wrap;gap:1px 16px;overflow:hidden;overflow-wrap:anywhere}
-.tracking{position:relative;font-variant-numeric:tabular-nums}
-.tracking::before{position:absolute;content:"";top:18%;bottom:18%;left:-8px;width:1px;background:#c7d3df}
+.rowMeta{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;
+  margin-top:3px;font-size:12.5px;font-weight:400;line-height:18px;color:#516981
+}
+.service,.tracking{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.service{grid-column:1/-1}
+.tracking{font-variant-numeric:tabular-nums}
+.rowMeta :is(.service,.tracking) .icon{width:15px;height:15px;color:#54718f;stroke-width:1.8}
+.rowMeta .tracking .icon{stroke-linecap:butt;stroke-width:2}
+.rowMeta .state{justify-self:end}
 @container (max-width:345px){
   .list .row{gap:8px;padding-inline:10px}
 
-  .shipment{column-gap:12px}
-  .tracking::before{left:-6px}
-  .rowMeta{font-size:11.5px}
+  .rowMeta{font-size:12px}
 }
 @container (max-width:315px){
   .list .row{gap:7px;padding-inline:9px}
 
-  .rowMeta{font-size:11px}
+  .rowMeta{font-size:11.5px}
 }
 .examples .exampleHead{margin-bottom:16px;gap:8px}
 .examples .exampleHead h2{font-size:22px;letter-spacing:0}
@@ -558,9 +561,6 @@ html:not(:lang(zh)) .printTabs button{font-size:14px}
   color:#315c83;font-size:11.5px;font-weight:500;line-height:1.3;font-variant-numeric:tabular-nums
 }
 #printList[aria-labelledby="printedTab"] .rowTitle time,.records .rowTitle time{color:#226955;border-color:#90c3b4}
-.rowMeta .state{flex:none}
-.service{display:flex;align-items:center;gap:4px;min-width:0}
-.service .parcel{width:14px;height:14px;color:#597592}
 .batchSummary{font-size:14px;margin:17px 0 6px;line-height:1.5}
 .batchReview>div{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:43px;border-bottom:1px solid var(--line)}
 .batchReview b{font:650 15px/1.4 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
@@ -663,16 +663,70 @@ html:not(:lang(zh)) .routeField{font-size:12.5px}
   .labelInfo .infoHead{padding:4px 8px 4px 12px}
   .printLabel{height:36px;width:42px}
 }
+
+#login{container-type:size;background:var(--deep)}
+#login .authScroll{padding:0;display:flex;flex-direction:column;background:linear-gradient(var(--deep) 45%,white 45%)}
+.authHero{
+  flex:none;isolation:isolate;position:relative;display:flex;align-items:center;
+  height:clamp(142px,33cqh,270px);padding:env(safe-area-inset-top) 0 22px;
+  color:#fff;background:radial-gradient(ellipse at 87% 70%,#215c98 0%,transparent 63%),linear-gradient(var(--deep),#0e335f)
+}
+.authHeading{width:57%;padding-left:7%}
+.authHeading p{font-size:13px;color:#bedbf6;font-weight:500;line-height:1.35;margin-bottom:8px}
+:lang(zh) .authHeading p{letter-spacing:2px;font-size:15px}
+#loginTitle{font-size:clamp(21px,6.3cqw,28px);line-height:1.25;letter-spacing:-.5px;margin:0}
+:lang(zh) #loginTitle{font-size:clamp(27px,8.5cqw,35px);letter-spacing:.8px}
+.loginArt{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#loginForm{
+  position:relative;flex:auto;background:#fff;border-radius:26px 26px 0 0;margin-top:-22px;
+  padding:clamp(26px,6.3cqh,56px) 7% calc(22px + env(safe-area-inset-bottom));color:var(--deep)
+}
+.loginField+.loginField{margin-top:clamp(18px,3.2cqh,28px)}
+.loginField label{display:block;font-weight:600;font-size:15px;margin-bottom:9px}
+.loginEntry{border:1px solid #c9d6e5;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 0 0 15px;color:var(--muted);background:#fafcff}
+.loginEntry:focus-within{border-color:#255c92;box-shadow:0 0 0 3px #28639b16;background:white}
+.loginEntry:has([aria-invalid=true]){border-color:var(--red)}
+.loginEntry input{font-size:16px;color:var(--deep);height:clamp(46px,6.6cqh,56px)}
+.loginEntry input::placeholder{color:#74879f;font-size:14px}
+#loginAccount{padding-right:15px}
+#revealPassword{display:grid;place-items:center;width:48px;align-self:stretch;border-radius:10px}
+#revealPassword:hover{color:var(--deep)}
+#loginError{margin-top:9px;color:#b52a2a;font-size:13px}
+.rememberLine{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;margin-top:8px;font-size:14px;color:#405872;cursor:pointer}
+.rememberLine input{flex:none;width:18px;height:18px}
+#signIn{margin-top:clamp(14px,3.7cqh,32px);min-height:clamp(48px,6.8cqh,56px);font-size:17px;box-shadow:0 5px 12px #12396120}
+.logoutButton{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;background:white;color:#b73534;border-radius:13px;box-shadow:0 0 0 1px #e4eaf1;margin-top:24px;font-size:15px}
+.logoutButton .icon{width:19px;height:19px}
+.logoutButton:hover{background:#fff7f7}
+.confirmLogout{background:#ba3332}
+.confirmLogout:hover{background:#a02828}
+@container (max-height:560px){
+  .authHero{height:136px}
+  #loginForm{padding-block:20px calc(14px + env(safe-area-inset-bottom))}
+  .loginField label{margin-bottom:5px}
+  .loginField+.loginField{margin-top:12px}
+  .rememberLine{margin-top:4px}
+  #signIn{margin-top:8px}
+}
+@container (max-height:430px){
+  .authHero{height:90px}
+  .authHeading{width:72%}
+  .authHeading p{display:none}
+  #loginTitle{font-size:20px}
+  #loginForm{padding-top:14px}
+  .loginField+.loginField{margin-top:8px}
+  .loginEntry input{height:42px}
+}
 </style>
 </head>
 <body>
 <main class="stage">
   <div class="device">
     <div class="keys" aria-hidden="true"></div>
-    <button id="quickKey" type="button" aria-label="快捷打单" aria-expanded="false" aria-controls="examples"><i data-i="scan"></i></button>
+    <button id="quickKey" type="button" aria-label="快捷打单" aria-expanded="false" aria-controls="examples" hidden><i data-i="scan"></i></button>
     <div id="app" class="display">
       <div class="system"><time id="clock"></time><div><i data-i="signal"></i><i data-i="wifi"></i><i data-i="battery"></i></div></div>
-      <section id="scan" class="screen">
+      <section id="scan" class="screen" hidden>
         <div class="hero">
           <div class="apphead">
             <h1>打印面单</h1>
@@ -715,6 +769,72 @@ html:not(:lang(zh)) .routeField{font-size:12.5px}
           </div>
         </div>
         <div class="scroll prefs" id="prefs"></div>
+      </section>
+      <section id="login" class="screen" aria-labelledby="loginTitle">
+        <div class="scroll authScroll">
+          <header class="authHero">
+            <div class="authHeading"><p>虾远国际</p><h2 id="loginTitle">打印面单</h2></div>
+            <svg class="loginArt" aria-hidden="true" focusable="false" viewBox="0 0 390 246" preserveAspectRatio="xMaxYMid meet">
+  <defs>
+    <linearGradient id="paperTop" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cce8ff"/></linearGradient>
+    <linearGradient id="paperLeft" x2="1" y2=".4"><stop stop-color="#b7dcff"/><stop offset="1" stop-color="#76afec"/></linearGradient>
+    <linearGradient id="paperRight" x2="1" y2=".6"><stop stop-color="#598fd2"/><stop offset="1" stop-color="#86baf1"/></linearGradient>
+    <linearGradient id="paperTape" x2="1" y2="1"><stop stop-color="#5db2f0"/><stop offset="1" stop-color="#2877ca"/></linearGradient>
+    <pattern id="mapPoint" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#a8d7ff"/></pattern>
+    <radialGradient id="parcelShadow"><stop stop-color="#041832" stop-opacity=".75"/><stop offset="1" stop-color="#061c3a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#86bff3" opacity=".13">
+    <ellipse cx="308" cy="193" rx="155" ry="155"/>
+    <ellipse cx="308" cy="193" rx="108" ry="155" transform="rotate(29 308 193)"/>
+    <ellipse cx="308" cy="193" rx="42" ry="155" transform="rotate(29 308 193)"/>
+    <path d="M211 72q60 80 192 90M163 136q87 96 229 93M275 43q47 59 123 66"/>
+  </g>
+  <path fill="url(#mapPoint)" opacity=".32" d="m170 129 20-22 26-4 11-19 26-7 9 9-4 10 28-10 12 7-11 20-33 2-12 20-24 8-18 27-21 6-9-23zm112-62 13-17 32-3 17 10-12 14-28-5-14 8zm50 37 29-8 9-19 22 2 9 51-26 13-14 28-27-12-5-29-13-5z"/>
+  <ellipse cx="288" cy="196" rx="94" ry="25" fill="url(#parcelShadow)"/>
+  <path d="M-22 189q110 55 226-30q35-25 26-40c-12-18-41 21-13 24 37 4 65-70 121-89" fill="none" stroke="#87c7ff" stroke-dasharray="4 5" stroke-linecap="round" stroke-width="1.6" opacity=".8"/>
+  <g transform="translate(341 52) rotate(-26)" fill="#d8efff">
+    <path d="M-17-1.7h9l-8-13 4-1 14 13L15-3c8 .2 9 5.8 0 6L2 2.7l-14 13-4-1 8-13h-9l-5 5h-2l2-7-2-7h2Z"/>
+  </g>
+  <circle cx="186" cy="171" r="7" fill="#9ddfff" opacity=".2"/><circle cx="186" cy="171" r="3" fill="#d9f6ff"/>
+  <g stroke-linejoin="round">
+    <path d="m233 110 60-26 61 26-61 28Z" fill="url(#paperTop)" stroke="#d8efff" stroke-width="2"/>
+    <path d="m232 110 61 27v68l-58-27q-3-1-3-5Z" fill="url(#paperLeft)"/>
+    <path d="m293 137 62-27v63q0 4-3 5l-59 27Z" fill="url(#paperRight)"/>
+    <path d="m256 100 15-7 61 27-15 7Z" fill="url(#paperTape)"/>
+    <path d="m317 127 15-7v24l-4-1-3 5-4-1-4 5Z" fill="#235caa"/>
+    <path d="m293 138 60-26m-120 0 60 26v65" stroke="#fff" stroke-opacity=".42" fill="none"/>
+    <g transform="matrix(1 .452 0 1 240 127)">
+      <rect width="44" height="35" rx="2.5" fill="#f6fcff"/>
+      <path d="M5 6h21M5 11h13" stroke="#4472a6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M5 16h2v14H5zm4 0h1v14H9zm3 0h3v14h-3zm5 0h2v14h-2zm4 0h1v14h-1zm3 0h3v14h-3zm5 0h1v14h-1zm3 0h2v14h-2zm4 0h3v14h-3z" fill="#153b66"/>
+      <rect x="32" y="5" width="7" height="7" rx="1" fill="#66b1ec"/>
+    </g>
+    <path d="m331 178 16-7m-13 1v-12m-3 5 3-5 3 2m6 6v-12m-3 5 3-5 3 2" stroke="#234f8f" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+
+          </header>
+          <form id="loginForm" aria-label="登录" novalidate>
+            <div class="loginField">
+              <label for="loginAccount">账号</label>
+              <div class="loginEntry">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+                <input id="loginAccount" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="60" placeholder="请输入账号" aria-describedby="loginError" required>
+              </div>
+            </div>
+            <div class="loginField">
+              <label for="loginPassword">密码</label>
+              <div class="loginEntry">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+                <input id="loginPassword" type="password" autocomplete="current-password" enterkeyhint="go" maxlength="80" placeholder="请输入密码" aria-describedby="loginError" required>
+                <button type="button" id="revealPassword" aria-label="显示密码" aria-controls="loginPassword"></button>
+              </div>
+            </div>
+            <p id="loginError" role="alert" hidden></p>
+            <label class="rememberLine"><input id="rememberAccount" class="batchCheck" type="checkbox">记住账号</label>
+            <button id="signIn" class="primary" type="submit">登录</button>
+          </form>
+        </div>
       </section>
       <div class="shade" id="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" id="sheet"></div></div>
       <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -769,7 +889,52 @@ html:not(:lang(zh)) .routeField{font-size:12.5px}
 
 // The terminal and PC share a current label state for each box. A request to
 // replace a label takes precedence over any previously completed print.
-const replacementBoxes=new Set(['XY12853011103-2','XY12853010832-2'])
+const replacementBoxes=new Set([
+  'XY12853011103-2','XY12853010832-2',
+  'XY12853011154','XY12853011158','XY12853011162','XY12853011166','XY12853011170'
+])
+// Additional single-parcel orders, grouped by container and local cutoff.
+const inboundLoads=[
+  ['MSCU7264913',22,0,[
+    ['XY12853011151','13198001061124','意大利',18.42],
+    ['XY12853011152','13198001061179','西班牙',13.86],
+    ['XY12853011153','13198001061208','奥地利',21.07],
+    ['XY12853011154','13198001061235','西班牙',16.52],
+    ['XY12853011155','13198001061312','意大利',22.18]
+  ]],
+  ['TGHU5197328',22,30,[
+    ['XY12853011156','13198001061356','奥地利',14.63],
+    ['XY12853011157','13198001061395','西班牙',19.28],
+    ['XY12853011158','13198001061431','意大利',23.91],
+    ['XY12853011159','13198001061464','西班牙',12.75],
+    ['XY12853011160','13198001061509','意大利',17.64]
+  ]],
+  ['TEMU6842751',23,0,[
+    ['XY12853011161','13198001061543','意大利',20.15],
+    ['XY12853011162','13198001061587','奥地利',11.93],
+    ['XY12853011163','13198001061628','西班牙',16.47],
+    ['XY12853011164','13198001061655','意大利',25.36],
+    ['XY12853011165','13198001061703','奥地利',18.79]
+  ]],
+  ['CSNU7532086',23,30,[
+    ['XY12853011166','13198001061744','西班牙',21.62],
+    ['XY12853011167','13198001061806','意大利',15.83],
+    ['XY12853011168','13198001061839','奥地利',19.24],
+    ['XY12853011169','13198001061875','西班牙',14.56],
+    ['XY12853011170','13198001061913','意大利',22.71]
+  ]]
+]
+// Both fresh and previously saved queues pass through upgrade. Never overwrite a local print.
+function addMissingOrders(boxes){
+  for(const [containerNo,hour,minute,parcels] of inboundLoads){
+    const deadline=new Date().setHours(hour,minute,0,0)
+    for(const [order,tracking,country,weight] of parcels){
+      if(boxes.some(b=>b.order===order||b.box===order||b.tracking===tracking))continue
+      boxes.push({order,box:order,tracking,country,weight,containerNo,deadline,
+        carrier:'DPD Deutschland',product:'LM-DE-DPD-泛欧',total:1,index:1})
+    }
+  }
+}
 // Container assignments for the bundled orders, shared by all parcels of an order.
 const localContainers={
   XY12853011150:'MSCU4182635',XY12853011128:'MSCU4182635',
@@ -779,6 +944,7 @@ const localContainers={
 }
 function upgrade(state){
   if(!state.boxes.some(b=>b.box===pdfBox.box||b.tracking===pdfBox.tracking))state.boxes.push({...pdfBox})
+  addMissingOrders(state.boxes)
   const defaultDeadline=new Date().setHours(22,0,0,0)
   const applied=new Set()
   for(const record of state.history){
@@ -948,7 +1114,7 @@ function barcode(text) {
   })
   return '<svg class="barcode" viewBox="0 0 '+x+' 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="'+path+'"/></svg>'
 }
-const messages={"虾远国际":["虾远国际","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International"],"语言":["语言","Language","Idioma","Sprache","Taal","Język","Langue","Lingua"],"PDA 作业台":["PDA 作业台","PDA workspace","Terminal PDA","PDA-Arbeitsplatz","PDA-werkplek","Panel PDA","Poste PDA","Postazione PDA"],"PC 后台":["PC 后台","PC dashboard","Panel de PC","PC-Portal","PC-portaal","Panel PC","Portail PC","Portale PC"],"快捷打单":["快捷打单","Quick print","Impresión rápida","Schnelldruck","Snel afdrukken","Szybki wydruk","Impression rapide","Stampa rapida"],"上一页":["上一页","Previous page","Página anterior","Vorherige Seite","Vorige pagina","Poprzednia strona","Page précédente","Pagina precedente"],"下一页":["下一页","Next page","Página siguiente","Nächste Seite","Volgende pagina","Następna strona","Page suivante","Pagina successiva"],"输入箱号 / 订单号 / 运单号":["输入箱号 / 订单号 / 运单号","Box, order or tracking no.","Caja, pedido o envío","Paket-, Auftrags- oder Sendungsnr.","Doos-, order- of zendingsnr.","Nr paczki, zamówienia lub przesyłki","N° de colis, commande ou suivi","N. collo, ordine o spedizione"],"输入单号":["输入单号","Enter number","Introduce el número","Nummer eingeben","Voer nummer in","Wpisz numer","Saisir un numéro","Inserisci numero"],"箱号、订单号或运单号":["箱号、订单号或运单号","Box ID, order number or tracking number","Número de caja, pedido o envío","Paket-, Auftrags- oder Sendungsnummer","Doosnummer, ordernummer of zendingsnummer","Numer paczki, zamówienia lub przesyłki","Numéro de colis, de commande ou de suivi","Numero di collo, ordine o spedizione"],"打印":["打印","Print","Imprimir","Drucken","Afdrukken","Drukuj","Imprimer","Stampa"],"全部记录":["全部记录","View all","Ver todo","Alle anzeigen","Alles bekijken","Zobacz wszystkie","Tout voir","Vedi tutto"],"打单记录":["打单记录","Print history","Historial","Druckverlauf","Afdrukgeschiedenis","Historia wydruków","Historique","Cronologia stampe"],"刷新记录":["刷新记录","Refresh history","Actualizar historial","Verlauf aktualisieren","Geschiedenis vernieuwen","Odśwież historię","Actualiser l’historique","Aggiorna cronologia"],"搜索箱号 / 订单号 / 运单号":["搜索箱号 / 订单号 / 运单号","Search box, order or tracking no.","Buscar caja, pedido o envío","Paket, Auftrag oder Sendung suchen","Zoek doos, order of zending","Szukaj paczki, zamówienia lub przesyłki","Rechercher un colis, une commande ou un suivi","Cerca collo, ordine o spedizione"],"搜索打单记录":["搜索打单记录","Search print history","Buscar en el historial","Druckverlauf durchsuchen","Zoek in afdrukgeschiedenis","Przeszukaj historię","Rechercher dans l’historique","Cerca nella cronologia"],"按单号搜索":["按单号搜索","Search by number","Buscar por número","Nach Nummer suchen","Zoek op nummer","Szukaj po numerze","Chercher par numéro","Cerca per numero"],"打印设置":["打印设置","Print settings","Ajustes de impresión","Druckeinstellungen","Afdrukinstellingen","Ustawienia druku","Réglages d’impression","Impostazioni stampa"],"主要功能":["主要功能","Main menu","Menú principal","Hauptmenü","Hoofdmenu","Menu główne","Menu principal","Menu principale"],"设置":["设置","Settings","Ajustes","Einstellungen","Instellingen","Ustawienia","Réglages","Impostazioni"],"待贴单":["待贴单","To label","Por etiquetar","Zu etikettieren","Te labelen","Do naklejenia","À étiqueter","Da etichettare"],"待换单":["待换单","To relabel","Por reetiquetar","Umetikettieren","Opnieuw labelen","Do wymiany","À réétiqueter","Da rietichettare"],"已贴单":["已贴单","Labelled","Etiquetado","Etikettiert","Gelabeld","Naklejono","Étiqueté","Etichettato"],"换单":["换单","Relabel","Reetiquetar","Umetikettieren","Herlabelen","Wymiana","Réétiqueter","Rietichetta"],"暂无打印记录":["暂无打印记录","No print history yet","Aún no hay impresiones","Noch keine Drucke","Nog geen afdrukken","Brak wydruków","Aucune impression","Nessuna stampa"],"暂无待打印的箱件":["暂无待打印的箱件","No boxes awaiting print","No hay cajas pendientes de impresión","Keine Pakete zum Drucken","Geen dozen in de wachtrij","Brak paczek do wydruku","Aucun colis en attente","Nessun collo in attesa di stampa"],"暂无已打印的箱件":["暂无已打印的箱件","No boxes printed yet","Ninguna caja con etiqueta impresa","Noch keine Paketetiketten gedruckt","Nog geen dooslabels afgedrukt","Brak paczek z wydrukowaną etykietą","Aucune étiquette de colis imprimée","Nessun collo con etichetta stampata"],"全部":["全部","All","Todo","Alle","Alles","Wszystkie","Toutes","Tutte"],"补打":["补打","Reprint","Reimpresión","Nachdruck","Herdruk","Dodruk","Réimprimées","Ristampe"],"记录时间":["记录时间","Date range","Fechas","Zeitraum","Periode","Zakres dat","Période","Periodo"],"全部日期":["全部日期","All dates","Todas las fechas","Alle Daten","Alle datums","Wszystkie daty","Toutes les dates","Tutte le date"],"今天":["今天","Today","Hoy","Heute","Vandaag","Dzisiaj","Aujourd’hui","Oggi"],"昨天":["昨天","Yesterday","Ayer","Gestern","Gisteren","Wczoraj","Hier","Ieri"],"近 7 天":["近 7 天","Last 7 days","Últimos 7 días","Letzte 7 Tage","Afgelopen 7 dagen","Ostatnie 7 dni","7 derniers jours","Ultimi 7 giorni"],"未找到符合条件的记录":["未找到符合条件的记录","No matching prints","No hay resultados","Keine passenden Drucke","Geen afdrukken gevonden","Brak wyników","Aucun résultat","Nessun risultato"],"清空筛选":["清空筛选","Clear filters","Borrar filtros","Filter löschen","Filters wissen","Wyczyść filtry","Effacer les filtres","Azzera filtri"],"打单记录已刷新":["打单记录已刷新","History refreshed","Historial actualizado","Verlauf aktualisiert","Geschiedenis vernieuwd","Odświeżono historię","Historique actualisé","Cronologia aggiornata"],"热敏标签 · 4 × 6 英寸":["热敏标签 · 4 × 6 英寸","Thermal labels · 4 × 6 in","Etiqueta térmica · 4 × 6 pulg.","Thermoetikett · 4 × 6 Zoll","Thermisch label · 4 × 6 inch","Etykieta termiczna · 4 × 6 cali","Étiquette thermique · 4 × 6 po","Etichetta termica · 4 × 6 pollici"],"已连接":["已连接","Connected","Conectada","Verbunden","Verbonden","Połączono","Connectée","Connessa"],"离线":["离线","Offline","Sin conexión","Offline","Offline","Offline","Hors ligne","Offline"],"面单打印机":["面单打印机","Label printer","Impresora de etiquetas","Etikettendrucker","Labelprinter","Drukarka etykiet","Imprimante d’étiquettes","Stampante per etichette"],"连接打印机":["连接打印机","Connect printer","Conectar impresora","Drucker verbinden","Printer verbinden","Połącz drukarkę","Connecter l’imprimante","Connetti stampante"],"扫码自动打印":["扫码自动打印","Print on scan","Imprimir al escanear","Automatisch drucken","Automatisch afdrukken","Drukuj po skanowaniu","Impression auto au scan","Stampa automatica alla scansione"],"作业信息":["作业信息","Workstation","Puesto de trabajo","Arbeitsplatz","Werkplek","Stanowisko","Poste de travail","Postazione"],"当前操作员":["当前操作员","Operator","Operador","Bediener","Medewerker","Operator","Opérateur","Operatore"],"李明":["李明","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming"],"断开连接":["断开连接","Disconnect","Desconectar","Trennen","Verbinding verbreken","Rozłącz","Déconnecter","Disconnetti"],"打印机已连接":["打印机已连接","Printer connected","Impresora conectada","Drucker verbunden","Printer verbonden","Drukarka połączona","Imprimante connectée","Stampante connessa"],"已断开打印机":["已断开打印机","Printer disconnected","Impresora desconectada","Drucker getrennt","Printer losgekoppeld","Drukarka rozłączona","Imprimante déconnectée","Stampante disconnessa"],"打印机离线":["打印机离线","Printer offline","Impresora sin conexión","Drucker offline","Printer offline","Drukarka offline","Imprimante hors ligne","Stampante offline"],"存储不可用":["浏览器限制了本地存储，记录仅本次有效。","Local storage is unavailable. History lasts only for this session.","No hay almacenamiento local. El historial solo se guarda durante esta sesión.","Lokaler Speicher ist nicht verfügbar. Der Verlauf bleibt nur für diese Sitzung erhalten.","Geen lokale opslag beschikbaar. De geschiedenis blijft alleen tijdens deze sessie bewaard.","Pamięć lokalna jest niedostępna. Historia jest dostępna tylko w tej sesji.","Stockage local indisponible. L’historique sera perdu à la fin de la session.","Memoria locale non disponibile. La cronologia resta visibile solo per questa sessione."],"一单 {0} 箱":["一单 {0} 箱","{0} boxes","{0} cajas","{0} Pakete","{0} dozen","{0} paczki","{0} colis","{0} colli"],"箱号":["箱号","Box ID","N.º de caja","Paketnr.","Doosnr.","Nr paczki","N° de colis","N. collo"],"订单号":["订单号","Order no.","Pedido","Auftragsnr.","Ordernr.","Nr zamówienia","Commande","N. ordine"],"运单号":["运单号","Tracking no.","N.º de envío","Sendungsnr.","Zendingsnr.","Nr przesyłki","N° de suivi","N. spedizione"],"查看 {0} 面单":["查看 {0} 面单","View label {0}","Ver etiqueta {0}","Etikett {0} ansehen","Bekijk label {0}","Zobacz etykietę {0}","Voir l’étiquette {0}","Vedi etichetta {0}"],"意大利":["意大利","Italy","Italia","Italien","Italië","Włochy","Italie","Italia"],"西班牙":["西班牙","Spain","España","Spanien","Spanje","Hiszpania","Espagne","Spagna"],"波兰":["波兰","Poland","Polonia","Polen","Polen","Polska","Pologne","Polonia"],"奥地利":["奥地利","Austria","Austria","Österreich","Oostenrijk","Austria","Autriche","Austria"],"德国-DPD-国际":["德国-DPD-国际","Germany-DPD-International","Alemania-DPD-Internacional","Deutschland-DPD-International","Duitsland-DPD-Internationaal","Niemcy-DPD-Międzynarodowa","Allemagne-DPD-International","Germania-DPD-Internazionale"],"波兰-DPD-国际":["波兰-DPD-国际","Poland-DPD-International","Polonia-DPD-Internacional","Polen-DPD-International","Polen-DPD-Internationaal","Polska-DPD-Międzynarodowa","Pologne-DPD-International","Polonia-DPD-Internazionale"],"波兰-DPD-本土":["波兰-DPD-本土","Poland-DPD-Domestic","Polonia-DPD-Nacional","Polen-DPD-Inland","Polen-DPD-Binnenland","Polska-DPD-Krajowa","Pologne-DPD-National","Polonia-DPD-Nazionale"],"第 {0}/{1} 箱":["第 {0}/{1} 箱","Box {0}/{1}","Caja {0}/{1}","Paket {0}/{1}","Doos {0}/{1}","Paczka {0}/{1}","Colis {0}/{1}","Collo {0}/{1}"],"关闭":["关闭","Close","Cerrar","Schließen","Sluiten","Zamknij","Fermer","Chiudi"],"查看":["查看","View","Ver","Ansehen","Bekijken","Zobacz","Voir","Vedi"],"取消":["取消","Cancel","Cancelar","Abbrechen","Annuleren","Anuluj","Annuler","Annulla"],"返回":["返回","Back","Volver","Zurück","Terug","Wróć","Retour","Indietro"],"打单详情":["打单详情","Print details","Detalles de impresión","Druckdetails","Afdrukdetails","Szczegóły wydruku","Détails d’impression","Dettagli stampa"],"打开原始 PDF 面单":["打开原始 PDF 面单","Open original PDF label","Abrir etiqueta original en PDF","Originaletikett als PDF öffnen","Origineel PDF-label openen","Otwórz oryginalną etykietę PDF","Ouvrir l’étiquette PDF d’origine","Apri l’etichetta PDF originale"],"打开原件":["打开原件","Open original","Ver original","Original öffnen","Origineel openen","Otwórz oryginał","Ouvrir l’original","Apri originale"],"完整面单":["完整面单","Full label","Etiqueta completa","Ganzes Etikett","Volledig label","Pełna etykieta","Étiquette complète","Etichetta completa"],"DPD · 4 × 6 英寸 · 1 页":["DPD · 4 × 6 英寸 · 1 页","DPD · 4 × 6 in · 1 page","DPD · 4 × 6 pulg. · 1 página","DPD · 4 × 6 Zoll · 1 Seite","DPD · 4 × 6 inch · 1 pagina","DPD · 4 × 6 cali · 1 strona","DPD · 4 × 6 po · 1 page","DPD · 4 × 6 pollici · 1 pagina"],"目的地":["目的地","Destination","Destino","Ziel","Bestemming","Miejsce dostawy","Destination","Destinazione"],"面单预览":["面单预览","Label preview","Vista previa de la etiqueta","Etikettenvorschau","Labelvoorbeeld","Podgląd etykiety","Aperçu de l’étiquette","Anteprima etichetta"],"面单重量":["面单重量","Weight on label","Peso en la etiqueta","Gewicht laut Etikett","Gewicht op label","Waga na etykiecie","Poids sur l’étiquette","Peso in etichetta"],"继续扫码":["继续扫码","Scan next","Escanear otro","Weiterscannen","Verder scannen","Skanuj dalej","Scanner le suivant","Scansiona il prossimo"],"扫描内容":["扫描内容","Scanned code","Código escaneado","Gescannter Code","Gescande code","Zeskanowany kod","Code scanné","Codice scansionato"],"面单路由":["面单路由","Route on label","Ruta de la etiqueta","Route laut Etikett","Route op label","Trasa na etykiecie","Routage sur l’étiquette","Instradamento in etichetta"],"物流产品":["物流产品","Shipping service","Servicio de envío","Versandart","Verzendservice","Usługa wysyłki","Service de livraison","Servizio di spedizione"],"厂商 / 承运商":["厂商 / 承运商","Provider / Carrier","Proveedor / Transportista","Anbieter / Paketdienst","Aanbieder / Vervoerder","Dostawca / Przewoźnik","Prestataire / Transporteur","Fornitore / Corriere"],"整单重量":["整单重量","Total order weight","Peso total del pedido","Auftragsgewicht","Totaal ordergewicht","Waga zamówienia","Poids total de la commande","Peso totale ordine"],"打印机":["打印机","Printer","Impresora","Drucker","Printer","Drukarka","Imprimante","Stampante"],"操作员":["操作员","Operator","Operador","Bediener","Medewerker","Operator","Opérateur","Operatore"],"打印类型":["打印类型","Print type","Tipo de impresión","Druckart","Afdruktype","Typ wydruku","Type d’impression","Tipo di stampa"],"首次打单":["首次打单","First print","Primera impresión","Erstdruck","Eerste afdruk","Pierwszy wydruk","Première impression","Prima stampa"],"补打面单":["补打面单","Reprint label","Reimprimir","Nachdrucken","Label herdrukken","Drukuj kopię","Réimprimer","Ristampa etichetta"],"确认补打":["确认补打","Confirm reprint","Imprimir copia","Nachdrucken","Herdrukken","Potwierdź dodruk","Confirmer la réimpression","Conferma ristampa"],"该箱已贴单，确定要再次打印吗？":["该箱已贴单，确定要再次打印吗？","This box is already labelled. Print another copy?","Esta caja ya está etiquetada. ¿Imprimir otra copia?","Dieses Paket ist bereits etikettiert. Erneut drucken?","Deze doos heeft al een label. Nogmaals afdrukken?","Ta paczka ma już etykietę. Wydrukować ponownie?","Ce colis est déjà étiqueté. Imprimer un autre exemplaire ?","Questo collo è già etichettato. Stampare un’altra copia?"],"已打印":["已打印","Printed","Impresa","Gedruckt","Afgedrukt","Wydrukowano","Imprimée","Stampata"],"待打印":["待打印","Pending","Pendiente","Ausstehend","In afwachting","Do druku","À imprimer","Da stampare"],"选择分箱":["选择分箱","Select a box","Elegir caja","Paket wählen","Doos kiezen","Wybierz paczkę","Choisir un colis","Scegli collo"],"订单 {0} 共 {1} 箱":["订单 {0} 共 {1} 箱","Order {0} · {1} boxes","Pedido {0} · {1} cajas","Auftrag {0} · {1} Pakete","Order {0} · {1} dozen","Zamówienie {0} · Paczki ({1})","Commande {0} · {1} colis","Ordine {0} · {1} colli"],"请选择本次要打印的箱号":["请选择本次要打印的箱号","Choose the box to print a label for.","Elige la caja cuya etiqueta quieres imprimir.","Wähle das Paket für den Etikettendruck.","Kies de doos waarvoor je een label wilt afdrukken.","Wybierz paczkę, dla której chcesz wydrukować etykietę.","Sélectionnez le colis dont vous souhaitez imprimer l’étiquette.","Seleziona il collo per cui stampare l’etichetta."],"确认打印":["确认打印","Confirm print","Confirmar impresión","Druck bestätigen","Afdruk bevestigen","Potwierdź wydruk","Confirmer l’impression","Conferma stampa"],"打印面单":["打印面单","Print label","Imprimir etiqueta","Etikett drucken","Label printen","Drukuj etykietę","Imprimer l’étiquette","Stampa etichetta"],"连接并重试":["连接并重试","Connect & retry","Conectar e imprimir","Verbinden & drucken","Koppelen & printen","Połącz i ponów","Connecter et réessayer","Connetti e riprova"],"无法打印":["无法打印","Unable to print","No se puede imprimir","Druck nicht möglich","Afdrukken mislukt","Nie można wydrukować","Impression impossible","Impossibile stampare"],"重新扫描":["重新扫描","Scan again","Reescanear","Neu scannen","Opnieuw scannen","Skanuj ponownie","Scanner à nouveau","Scansiona di nuovo"],"重试":["重试","Retry","Reintentar","Wiederholen","Opnieuw","Ponów","Réessayer","Riprova"],"请扫描或输入单号":["请扫描或输入单号","Scan or enter a number","Escanea o introduce el número","Nummer scannen oder eingeben","Scan of voer een nummer in","Zeskanuj lub wpisz numer","Scannez ou saisissez un numéro","Scansiona o inserisci il numero"],"PC 后台未找到该单号，请核对后重扫":["PC 后台未找到该单号，请核对后重扫","Number not found in the PC system. Check it and scan again.","No se encontró el número en el sistema del PC. Compruébalo y vuelve a escanearlo.","Nummer im PC-System nicht gefunden. Bitte prüfen und erneut scannen.","Nummer niet gevonden in het pc-systeem. Controleer het en scan opnieuw.","Nie znaleziono numeru w systemie PC. Sprawdź go i zeskanuj ponownie.","Numéro introuvable dans le portail PC. Vérifiez-le et scannez à nouveau.","Numero non trovato nel portale PC. Verificalo e scansiona di nuovo."],"分箱号与扫描单号不匹配，请重新选择":["分箱号与扫描单号不匹配，请重新选择","The box number doesn't match the scanned code. Choose another box.","El número de caja no coincide con el código escaneado. Elige otra caja.","Die Paketnummer passt nicht zum Scan. Wähle ein anderes Paket.","Het doosnummer komt niet overeen met de scan. Kies een andere doos.","Numer paczki nie pasuje do zeskanowanego kodu. Wybierz inną paczkę.","Le colis ne correspond pas au code scanné. Choisissez un autre colis.","Il collo non corrisponde al codice scansionato. Scegli un altro collo."],"请求格式不正确":["请求格式不正确","Invalid request format","Formato de solicitud incorrecto","Ungültiges Anfrageformat","Ongeldige aanvraagindeling","Nieprawidłowy format żądania","Format de requête incorrect","Formato della richiesta non valido"],"不支持此操作":["不支持此操作","Action not supported","Acción no compatible","Aktion nicht unterstützt","Actie niet ondersteund","Nieobsługiwana operacja","Action non prise en charge","Operazione non supportata"],"请求编号重复，请重新提交":["请求编号重复，请重新提交","Duplicate request ID. Submit again.","ID de solicitud duplicado. Vuelve a enviarla.","Anfrage-ID bereits vergeben. Bitte erneut senden.","Aanvraag-ID al in gebruik. Dien opnieuw in.","Identyfikator żądania już istnieje. Wyślij ponownie.","Identifiant de requête déjà utilisé. Renvoyez la requête.","ID richiesta già utilizzato. Invia di nuovo la richiesta."],"请求信息不正确，请检查打印设置":["请求信息不正确，请检查打印设置","Invalid request data. Check the print settings.","Datos de solicitud incorrectos. Revisa los ajustes de impresión.","Ungültige Anfragedaten. Prüfe die Druckeinstellungen.","Ongeldige aanvraaggegevens. Controleer de afdrukinstellingen.","Nieprawidłowe dane żądania. Sprawdź ustawienia druku.","Requête incorrecte. Vérifiez les réglages d’impression.","Richiesta non valida. Controlla le impostazioni di stampa."],"本机处理失败":["本机处理失败","Local processing failed","Error de procesamiento local","Lokale Verarbeitung fehlgeschlagen","Lokale verwerking mislukt","Błąd przetwarzania na urządzeniu","Échec du traitement local","Elaborazione locale non riuscita"],"请核对单号和本机记录，再尝试打印。":["请核对单号和本机记录，再尝试打印。","Check the number and the history on this device, then try printing again.","Comprueba el número y el historial de este dispositivo antes de volver a imprimir.","Prüfe die Nummer und den Verlauf auf diesem Gerät. Versuche dann erneut zu drucken.","Controleer het nummer en de geschiedenis op dit apparaat. Probeer daarna opnieuw af te drukken.","Sprawdź numer i historię na tym urządzeniu, a następnie ponów wydruk.","Vérifiez le numéro et l’historique sur cet appareil, puis relancez l’impression.","Verifica il numero e la cronologia sul dispositivo, poi riprova a stampare."],"全选":["全选","Select all","Todo","Alle","Alles","Wszystkie","Tout","Tutti"],"批量打印":["批量打印","Batch print","Imprimir lote","Stapeldruck","Batch afdrukken","Druk zbiorczy","Imprimer le lot","Stampa lotto"],"选择箱号 {0}":["选择箱号 {0}","Select box {0}","Seleccionar caja {0}","Paket {0} auswählen","Doos {0} selecteren","Wybierz paczkę {0}","Sélectionner le colis {0}","Seleziona collo {0}"],"已选 {0} 箱":["已选 {0} 箱","Selected ({0})","Selección ({0})","Auswahl ({0})","Geselecteerd ({0})","Wybrano ({0})","Sélection ({0})","Selezione ({0})"],"已打印 {0} 张面单":["已打印 {0} 张面单","Labels printed · {0}","Etiquetas impresas · {0}","Gedruckte Etiketten · {0}","Afgedrukte labels · {0}","Wydrukowane etykiety · {0}","Étiquettes imprimées · {0}","Etichette stampate · {0}"],"箱件状态已更新，请重新选择。":["箱件状态已更新，请重新选择。","Box status changed. Select again.","El estado de las cajas ha cambiado. Vuelve a seleccionarlas.","Paketstatus geändert. Bitte erneut auswählen.","De doosstatus is gewijzigd. Selecteer opnieuw.","Status paczek się zmienił. Wybierz je ponownie.","Le statut des colis a changé. Sélectionnez-les à nouveau.","Lo stato dei colli è cambiato. Selezionali di nuovo."],"连接并打印":["连接并打印","Connect & print","Conectar e imprimir","Verbinden & drucken","Verbinden en printen","Połącz i drukuj","Connecter et imprimer","Connetti e stampa"],"批量补打":["批量补打","Batch reprint","Reimprimir lote","Stapelnachdruck","Batch herdrukken","Dodruk zbiorczy","Réimprimer le lot","Ristampa lotto"],"连接并补打":["连接并补打","Connect & reprint","Conectar y reimprimir","Verbinden & nachdrucken","Verbinden en herdrukken","Połącz i dodrukuj","Connecter et réimprimer","Connetti e ristampa"],"截止":["截止","Due","Límite","Bis","Uiterlijk","Do","Avant","Entro"],"完成":["完成","Done","Hecho","Erledigt","Klaar","Gotowe","Fait","Fatto"],"线路信息":["线路信息","Route details","Datos de la ruta","Routendetails","Routegegevens","Dane trasy","Détails du trajet","Dettagli percorso"],"面单信息":["面单信息","Label details","Datos de la etiqueta","Etikettdetails","Labelgegevens","Dane etykiety","Détails de l’étiquette","Dettagli etichetta"],"状态":["状态","Status","Estado","Status","Status","Status","Statut","Stato"],"柜号":["柜号","Container no.","N.º de contenedor","Containernr.","Containernr.","Nr kontenera","N° de conteneur","N. container"],"尾程运单号":["尾程运单号","Last-mile tracking no.","N.º de envío (última milla)","Sendungsnr. (letzte Meile)","Zendingsnr. (laatste mijl)","Nr przesyłki (ostatnia mila)","N° de suivi (dernier km)","N. spedizione (ultimo miglio)"],"截止时间":["截止时间","Deadline","Fecha límite","Frist","Deadline","Termin","Date limite","Scadenza"],"完成时间":["完成时间","Completed at","Completado el","Abgeschlossen am","Voltooid op","Ukończono","Terminé le","Completato il"]}
+const messages={"虾远国际":["虾远国际","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International","Xiayuan International"],"语言":["语言","Language","Idioma","Sprache","Taal","Język","Langue","Lingua"],"PDA 作业台":["PDA 作业台","PDA workspace","Terminal PDA","PDA-Arbeitsplatz","PDA-werkplek","Panel PDA","Poste PDA","Postazione PDA"],"PC 后台":["PC 后台","PC dashboard","Panel de PC","PC-Portal","PC-portaal","Panel PC","Portail PC","Portale PC"],"快捷打单":["快捷打单","Quick print","Impresión rápida","Schnelldruck","Snel afdrukken","Szybki wydruk","Impression rapide","Stampa rapida"],"上一页":["上一页","Previous page","Página anterior","Vorherige Seite","Vorige pagina","Poprzednia strona","Page précédente","Pagina precedente"],"下一页":["下一页","Next page","Página siguiente","Nächste Seite","Volgende pagina","Następna strona","Page suivante","Pagina successiva"],"输入箱号 / 订单号 / 运单号":["输入箱号 / 订单号 / 运单号","Box, order or tracking no.","Caja, pedido o envío","Paket-, Auftrags- oder Sendungsnr.","Doos-, order- of zendingsnr.","Nr paczki, zamówienia lub przesyłki","N° de colis, commande ou suivi","N. collo, ordine o spedizione"],"输入单号":["输入单号","Enter number","Introduce el número","Nummer eingeben","Voer nummer in","Wpisz numer","Saisir un numéro","Inserisci numero"],"箱号、订单号或运单号":["箱号、订单号或运单号","Box ID, order number or tracking number","Número de caja, pedido o envío","Paket-, Auftrags- oder Sendungsnummer","Doosnummer, ordernummer of zendingsnummer","Numer paczki, zamówienia lub przesyłki","Numéro de colis, de commande ou de suivi","Numero di collo, ordine o spedizione"],"打印":["打印","Print","Imprimir","Drucken","Afdrukken","Drukuj","Imprimer","Stampa"],"全部记录":["全部记录","View all","Ver todo","Alle anzeigen","Alles bekijken","Zobacz wszystkie","Tout voir","Vedi tutto"],"打单记录":["打单记录","Print history","Historial","Druckverlauf","Afdrukgeschiedenis","Historia wydruków","Historique","Cronologia stampe"],"刷新记录":["刷新记录","Refresh history","Actualizar historial","Verlauf aktualisieren","Geschiedenis vernieuwen","Odśwież historię","Actualiser l’historique","Aggiorna cronologia"],"搜索箱号 / 订单号 / 运单号":["搜索箱号 / 订单号 / 运单号","Search box, order or tracking no.","Buscar caja, pedido o envío","Paket, Auftrag oder Sendung suchen","Zoek doos, order of zending","Szukaj paczki, zamówienia lub przesyłki","Rechercher un colis, une commande ou un suivi","Cerca collo, ordine o spedizione"],"搜索打单记录":["搜索打单记录","Search print history","Buscar en el historial","Druckverlauf durchsuchen","Zoek in afdrukgeschiedenis","Przeszukaj historię","Rechercher dans l’historique","Cerca nella cronologia"],"按单号搜索":["按单号搜索","Search by number","Buscar por número","Nach Nummer suchen","Zoek op nummer","Szukaj po numerze","Chercher par numéro","Cerca per numero"],"打印设置":["打印设置","Print settings","Ajustes de impresión","Druckeinstellungen","Afdrukinstellingen","Ustawienia druku","Réglages d’impression","Impostazioni stampa"],"主要功能":["主要功能","Main menu","Menú principal","Hauptmenü","Hoofdmenu","Menu główne","Menu principal","Menu principale"],"设置":["设置","Settings","Ajustes","Einstellungen","Instellingen","Ustawienia","Réglages","Impostazioni"],"待贴单":["待贴单","To label","Por etiquetar","Zu etikettieren","Te labelen","Do naklejenia","À étiqueter","Da etichettare"],"待换单":["待换单","To relabel","Por reetiquetar","Umetikettieren","Opnieuw labelen","Do wymiany","À réétiqueter","Da rietichettare"],"已贴单":["已贴单","Labelled","Etiquetado","Etikettiert","Gelabeld","Naklejono","Étiqueté","Etichettato"],"换单":["换单","Relabel","Reetiquetar","Umetikettieren","Herlabelen","Wymiana","Réétiqueter","Rietichetta"],"暂无打印记录":["暂无打印记录","No print history yet","Aún no hay impresiones","Noch keine Drucke","Nog geen afdrukken","Brak wydruków","Aucune impression","Nessuna stampa"],"暂无待打印的箱件":["暂无待打印的箱件","No boxes awaiting print","No hay cajas pendientes de impresión","Keine Pakete zum Drucken","Geen dozen in de wachtrij","Brak paczek do wydruku","Aucun colis en attente","Nessun collo in attesa di stampa"],"暂无已打印的箱件":["暂无已打印的箱件","No boxes printed yet","Ninguna caja con etiqueta impresa","Noch keine Paketetiketten gedruckt","Nog geen dooslabels afgedrukt","Brak paczek z wydrukowaną etykietą","Aucune étiquette de colis imprimée","Nessun collo con etichetta stampata"],"全部":["全部","All","Todo","Alle","Alles","Wszystkie","Toutes","Tutte"],"补打":["补打","Reprint","Reimpresión","Nachdruck","Herdruk","Dodruk","Réimprimées","Ristampe"],"记录时间":["记录时间","Date range","Fechas","Zeitraum","Periode","Zakres dat","Période","Periodo"],"全部日期":["全部日期","All dates","Todas las fechas","Alle Daten","Alle datums","Wszystkie daty","Toutes les dates","Tutte le date"],"今天":["今天","Today","Hoy","Heute","Vandaag","Dzisiaj","Aujourd’hui","Oggi"],"昨天":["昨天","Yesterday","Ayer","Gestern","Gisteren","Wczoraj","Hier","Ieri"],"近 7 天":["近 7 天","Last 7 days","Últimos 7 días","Letzte 7 Tage","Afgelopen 7 dagen","Ostatnie 7 dni","7 derniers jours","Ultimi 7 giorni"],"未找到符合条件的记录":["未找到符合条件的记录","No matching prints","No hay resultados","Keine passenden Drucke","Geen afdrukken gevonden","Brak wyników","Aucun résultat","Nessun risultato"],"清空筛选":["清空筛选","Clear filters","Borrar filtros","Filter löschen","Filters wissen","Wyczyść filtry","Effacer les filtres","Azzera filtri"],"打单记录已刷新":["打单记录已刷新","History refreshed","Historial actualizado","Verlauf aktualisiert","Geschiedenis vernieuwd","Odświeżono historię","Historique actualisé","Cronologia aggiornata"],"热敏标签 · 4 × 6 英寸":["热敏标签 · 4 × 6 英寸","Thermal labels · 4 × 6 in","Etiqueta térmica · 4 × 6 pulg.","Thermoetikett · 4 × 6 Zoll","Thermisch label · 4 × 6 inch","Etykieta termiczna · 4 × 6 cali","Étiquette thermique · 4 × 6 po","Etichetta termica · 4 × 6 pollici"],"已连接":["已连接","Connected","Conectada","Verbunden","Verbonden","Połączono","Connectée","Connessa"],"离线":["离线","Offline","Sin conexión","Offline","Offline","Offline","Hors ligne","Offline"],"面单打印机":["面单打印机","Label printer","Impresora de etiquetas","Etikettendrucker","Labelprinter","Drukarka etykiet","Imprimante d’étiquettes","Stampante per etichette"],"连接打印机":["连接打印机","Connect printer","Conectar impresora","Drucker verbinden","Printer verbinden","Połącz drukarkę","Connecter l’imprimante","Connetti stampante"],"扫码自动打印":["扫码自动打印","Print on scan","Imprimir al escanear","Automatisch drucken","Automatisch afdrukken","Drukuj po skanowaniu","Impression auto au scan","Stampa automatica alla scansione"],"作业信息":["作业信息","Workstation","Puesto de trabajo","Arbeitsplatz","Werkplek","Stanowisko","Poste de travail","Postazione"],"当前操作员":["当前操作员","Operator","Operador","Bediener","Medewerker","Operator","Opérateur","Operatore"],"李明":["李明","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming","Li Ming"],"断开连接":["断开连接","Disconnect","Desconectar","Trennen","Verbinding verbreken","Rozłącz","Déconnecter","Disconnetti"],"打印机已连接":["打印机已连接","Printer connected","Impresora conectada","Drucker verbunden","Printer verbonden","Drukarka połączona","Imprimante connectée","Stampante connessa"],"已断开打印机":["已断开打印机","Printer disconnected","Impresora desconectada","Drucker getrennt","Printer losgekoppeld","Drukarka rozłączona","Imprimante déconnectée","Stampante disconnessa"],"打印机离线":["打印机离线","Printer offline","Impresora sin conexión","Drucker offline","Printer offline","Drukarka offline","Imprimante hors ligne","Stampante offline"],"存储不可用":["浏览器限制了本地存储，记录仅本次有效。","Local storage is unavailable. History lasts only for this session.","No hay almacenamiento local. El historial solo se guarda durante esta sesión.","Lokaler Speicher ist nicht verfügbar. Der Verlauf bleibt nur für diese Sitzung erhalten.","Geen lokale opslag beschikbaar. De geschiedenis blijft alleen tijdens deze sessie bewaard.","Pamięć lokalna jest niedostępna. Historia jest dostępna tylko w tej sesji.","Stockage local indisponible. L’historique sera perdu à la fin de la session.","Memoria locale non disponibile. La cronologia resta visibile solo per questa sessione."],"一单 {0} 箱":["一单 {0} 箱","{0} boxes","{0} cajas","{0} Pakete","{0} dozen","{0} paczki","{0} colis","{0} colli"],"箱号":["箱号","Box ID","N.º de caja","Paketnr.","Doosnr.","Nr paczki","N° de colis","N. collo"],"订单号":["订单号","Order no.","Pedido","Auftragsnr.","Ordernr.","Nr zamówienia","Commande","N. ordine"],"运单号":["运单号","Tracking no.","N.º de envío","Sendungsnr.","Zendingsnr.","Nr przesyłki","N° de suivi","N. spedizione"],"转单号":["转单号","Tracking no.","N.º de envío","Sendungsnr.","Zendingsnr.","Nr przesyłki","N° de suivi","N. spedizione"],"查看 {0} 面单":["查看 {0} 面单","View label {0}","Ver etiqueta {0}","Etikett {0} ansehen","Bekijk label {0}","Zobacz etykietę {0}","Voir l’étiquette {0}","Vedi etichetta {0}"],"意大利":["意大利","Italy","Italia","Italien","Italië","Włochy","Italie","Italia"],"西班牙":["西班牙","Spain","España","Spanien","Spanje","Hiszpania","Espagne","Spagna"],"波兰":["波兰","Poland","Polonia","Polen","Polen","Polska","Pologne","Polonia"],"奥地利":["奥地利","Austria","Austria","Österreich","Oostenrijk","Austria","Autriche","Austria"],"德国-DPD-国际":["德国-DPD-国际","Germany-DPD-International","Alemania-DPD-Internacional","Deutschland-DPD-International","Duitsland-DPD-Internationaal","Niemcy-DPD-Międzynarodowa","Allemagne-DPD-International","Germania-DPD-Internazionale"],"波兰-DPD-国际":["波兰-DPD-国际","Poland-DPD-International","Polonia-DPD-Internacional","Polen-DPD-International","Polen-DPD-Internationaal","Polska-DPD-Międzynarodowa","Pologne-DPD-International","Polonia-DPD-Internazionale"],"波兰-DPD-本土":["波兰-DPD-本土","Poland-DPD-Domestic","Polonia-DPD-Nacional","Polen-DPD-Inland","Polen-DPD-Binnenland","Polska-DPD-Krajowa","Pologne-DPD-National","Polonia-DPD-Nazionale"],"第 {0}/{1} 箱":["第 {0}/{1} 箱","Box {0}/{1}","Caja {0}/{1}","Paket {0}/{1}","Doos {0}/{1}","Paczka {0}/{1}","Colis {0}/{1}","Collo {0}/{1}"],"关闭":["关闭","Close","Cerrar","Schließen","Sluiten","Zamknij","Fermer","Chiudi"],"查看":["查看","View","Ver","Ansehen","Bekijken","Zobacz","Voir","Vedi"],"取消":["取消","Cancel","Cancelar","Abbrechen","Annuleren","Anuluj","Annuler","Annulla"],"返回":["返回","Back","Volver","Zurück","Terug","Wróć","Retour","Indietro"],"打单详情":["打单详情","Print details","Detalles de impresión","Druckdetails","Afdrukdetails","Szczegóły wydruku","Détails d’impression","Dettagli stampa"],"打开原始 PDF 面单":["打开原始 PDF 面单","Open original PDF label","Abrir etiqueta original en PDF","Originaletikett als PDF öffnen","Origineel PDF-label openen","Otwórz oryginalną etykietę PDF","Ouvrir l’étiquette PDF d’origine","Apri l’etichetta PDF originale"],"打开原件":["打开原件","Open original","Ver original","Original öffnen","Origineel openen","Otwórz oryginał","Ouvrir l’original","Apri originale"],"完整面单":["完整面单","Full label","Etiqueta completa","Ganzes Etikett","Volledig label","Pełna etykieta","Étiquette complète","Etichetta completa"],"DPD · 4 × 6 英寸 · 1 页":["DPD · 4 × 6 英寸 · 1 页","DPD · 4 × 6 in · 1 page","DPD · 4 × 6 pulg. · 1 página","DPD · 4 × 6 Zoll · 1 Seite","DPD · 4 × 6 inch · 1 pagina","DPD · 4 × 6 cali · 1 strona","DPD · 4 × 6 po · 1 page","DPD · 4 × 6 pollici · 1 pagina"],"目的地":["目的地","Destination","Destino","Ziel","Bestemming","Miejsce dostawy","Destination","Destinazione"],"面单预览":["面单预览","Label preview","Vista previa de la etiqueta","Etikettenvorschau","Labelvoorbeeld","Podgląd etykiety","Aperçu de l’étiquette","Anteprima etichetta"],"面单重量":["面单重量","Weight on label","Peso en la etiqueta","Gewicht laut Etikett","Gewicht op label","Waga na etykiecie","Poids sur l’étiquette","Peso in etichetta"],"继续扫码":["继续扫码","Scan next","Escanear otro","Weiterscannen","Verder scannen","Skanuj dalej","Scanner le suivant","Scansiona il prossimo"],"扫描内容":["扫描内容","Scanned code","Código escaneado","Gescannter Code","Gescande code","Zeskanowany kod","Code scanné","Codice scansionato"],"面单路由":["面单路由","Route on label","Ruta de la etiqueta","Route laut Etikett","Route op label","Trasa na etykiecie","Routage sur l’étiquette","Instradamento in etichetta"],"物流产品":["物流产品","Shipping service","Servicio de envío","Versandart","Verzendservice","Usługa wysyłki","Service de livraison","Servizio di spedizione"],"厂商 / 承运商":["厂商 / 承运商","Provider / Carrier","Proveedor / Transportista","Anbieter / Paketdienst","Aanbieder / Vervoerder","Dostawca / Przewoźnik","Prestataire / Transporteur","Fornitore / Corriere"],"整单重量":["整单重量","Total order weight","Peso total del pedido","Auftragsgewicht","Totaal ordergewicht","Waga zamówienia","Poids total de la commande","Peso totale ordine"],"打印机":["打印机","Printer","Impresora","Drucker","Printer","Drukarka","Imprimante","Stampante"],"操作员":["操作员","Operator","Operador","Bediener","Medewerker","Operator","Opérateur","Operatore"],"打印类型":["打印类型","Print type","Tipo de impresión","Druckart","Afdruktype","Typ wydruku","Type d’impression","Tipo di stampa"],"首次打单":["首次打单","First print","Primera impresión","Erstdruck","Eerste afdruk","Pierwszy wydruk","Première impression","Prima stampa"],"补打面单":["补打面单","Reprint label","Reimprimir","Nachdrucken","Label herdrukken","Drukuj kopię","Réimprimer","Ristampa etichetta"],"确认补打":["确认补打","Confirm reprint","Imprimir copia","Nachdrucken","Herdrukken","Potwierdź dodruk","Confirmer la réimpression","Conferma ristampa"],"该箱已贴单，确定要再次打印吗？":["该箱已贴单，确定要再次打印吗？","This box is already labelled. Print another copy?","Esta caja ya está etiquetada. ¿Imprimir otra copia?","Dieses Paket ist bereits etikettiert. Erneut drucken?","Deze doos heeft al een label. Nogmaals afdrukken?","Ta paczka ma już etykietę. Wydrukować ponownie?","Ce colis est déjà étiqueté. Imprimer un autre exemplaire ?","Questo collo è già etichettato. Stampare un’altra copia?"],"已打印":["已打印","Printed","Impresa","Gedruckt","Afgedrukt","Wydrukowano","Imprimée","Stampata"],"待打印":["待打印","Pending","Pendiente","Ausstehend","In afwachting","Do druku","À imprimer","Da stampare"],"选择分箱":["选择分箱","Select a box","Elegir caja","Paket wählen","Doos kiezen","Wybierz paczkę","Choisir un colis","Scegli collo"],"订单 {0} 共 {1} 箱":["订单 {0} 共 {1} 箱","Order {0} · {1} boxes","Pedido {0} · {1} cajas","Auftrag {0} · {1} Pakete","Order {0} · {1} dozen","Zamówienie {0} · Paczki ({1})","Commande {0} · {1} colis","Ordine {0} · {1} colli"],"请选择本次要打印的箱号":["请选择本次要打印的箱号","Choose the box to print a label for.","Elige la caja cuya etiqueta quieres imprimir.","Wähle das Paket für den Etikettendruck.","Kies de doos waarvoor je een label wilt afdrukken.","Wybierz paczkę, dla której chcesz wydrukować etykietę.","Sélectionnez le colis dont vous souhaitez imprimer l’étiquette.","Seleziona il collo per cui stampare l’etichetta."],"确认打印":["确认打印","Confirm print","Confirmar impresión","Druck bestätigen","Afdruk bevestigen","Potwierdź wydruk","Confirmer l’impression","Conferma stampa"],"打印面单":["打印面单","Print label","Imprimir etiqueta","Etikett drucken","Label printen","Drukuj etykietę","Imprimer l’étiquette","Stampa etichetta"],"连接并重试":["连接并重试","Connect & retry","Conectar e imprimir","Verbinden & drucken","Koppelen & printen","Połącz i ponów","Connecter et réessayer","Connetti e riprova"],"无法打印":["无法打印","Unable to print","No se puede imprimir","Druck nicht möglich","Afdrukken mislukt","Nie można wydrukować","Impression impossible","Impossibile stampare"],"重新扫描":["重新扫描","Scan again","Reescanear","Neu scannen","Opnieuw scannen","Skanuj ponownie","Scanner à nouveau","Scansiona di nuovo"],"重试":["重试","Retry","Reintentar","Wiederholen","Opnieuw","Ponów","Réessayer","Riprova"],"请扫描或输入单号":["请扫描或输入单号","Scan or enter a number","Escanea o introduce el número","Nummer scannen oder eingeben","Scan of voer een nummer in","Zeskanuj lub wpisz numer","Scannez ou saisissez un numéro","Scansiona o inserisci il numero"],"PC 后台未找到该单号，请核对后重扫":["PC 后台未找到该单号，请核对后重扫","Number not found in the PC system. Check it and scan again.","No se encontró el número en el sistema del PC. Compruébalo y vuelve a escanearlo.","Nummer im PC-System nicht gefunden. Bitte prüfen und erneut scannen.","Nummer niet gevonden in het pc-systeem. Controleer het en scan opnieuw.","Nie znaleziono numeru w systemie PC. Sprawdź go i zeskanuj ponownie.","Numéro introuvable dans le portail PC. Vérifiez-le et scannez à nouveau.","Numero non trovato nel portale PC. Verificalo e scansiona di nuovo."],"分箱号与扫描单号不匹配，请重新选择":["分箱号与扫描单号不匹配，请重新选择","The box number doesn't match the scanned code. Choose another box.","El número de caja no coincide con el código escaneado. Elige otra caja.","Die Paketnummer passt nicht zum Scan. Wähle ein anderes Paket.","Het doosnummer komt niet overeen met de scan. Kies een andere doos.","Numer paczki nie pasuje do zeskanowanego kodu. Wybierz inną paczkę.","Le colis ne correspond pas au code scanné. Choisissez un autre colis.","Il collo non corrisponde al codice scansionato. Scegli un altro collo."],"请求格式不正确":["请求格式不正确","Invalid request format","Formato de solicitud incorrecto","Ungültiges Anfrageformat","Ongeldige aanvraagindeling","Nieprawidłowy format żądania","Format de requête incorrect","Formato della richiesta non valido"],"不支持此操作":["不支持此操作","Action not supported","Acción no compatible","Aktion nicht unterstützt","Actie niet ondersteund","Nieobsługiwana operacja","Action non prise en charge","Operazione non supportata"],"请求编号重复，请重新提交":["请求编号重复，请重新提交","Duplicate request ID. Submit again.","ID de solicitud duplicado. Vuelve a enviarla.","Anfrage-ID bereits vergeben. Bitte erneut senden.","Aanvraag-ID al in gebruik. Dien opnieuw in.","Identyfikator żądania już istnieje. Wyślij ponownie.","Identifiant de requête déjà utilisé. Renvoyez la requête.","ID richiesta già utilizzato. Invia di nuovo la richiesta."],"请求信息不正确，请检查打印设置":["请求信息不正确，请检查打印设置","Invalid request data. Check the print settings.","Datos de solicitud incorrectos. Revisa los ajustes de impresión.","Ungültige Anfragedaten. Prüfe die Druckeinstellungen.","Ongeldige aanvraaggegevens. Controleer de afdrukinstellingen.","Nieprawidłowe dane żądania. Sprawdź ustawienia druku.","Requête incorrecte. Vérifiez les réglages d’impression.","Richiesta non valida. Controlla le impostazioni di stampa."],"本机处理失败":["本机处理失败","Local processing failed","Error de procesamiento local","Lokale Verarbeitung fehlgeschlagen","Lokale verwerking mislukt","Błąd przetwarzania na urządzeniu","Échec du traitement local","Elaborazione locale non riuscita"],"请核对单号和本机记录，再尝试打印。":["请核对单号和本机记录，再尝试打印。","Check the number and the history on this device, then try printing again.","Comprueba el número y el historial de este dispositivo antes de volver a imprimir.","Prüfe die Nummer und den Verlauf auf diesem Gerät. Versuche dann erneut zu drucken.","Controleer het nummer en de geschiedenis op dit apparaat. Probeer daarna opnieuw af te drukken.","Sprawdź numer i historię na tym urządzeniu, a następnie ponów wydruk.","Vérifiez le numéro et l’historique sur cet appareil, puis relancez l’impression.","Verifica il numero e la cronologia sul dispositivo, poi riprova a stampare."],"全选":["全选","Select all","Todo","Alle","Alles","Wszystkie","Tout","Tutti"],"批量打印":["批量打印","Batch print","Imprimir lote","Stapeldruck","Batch afdrukken","Druk zbiorczy","Imprimer le lot","Stampa lotto"],"选择箱号 {0}":["选择箱号 {0}","Select box {0}","Seleccionar caja {0}","Paket {0} auswählen","Doos {0} selecteren","Wybierz paczkę {0}","Sélectionner le colis {0}","Seleziona collo {0}"],"已选 {0} 箱":["已选 {0} 箱","Selected ({0})","Selección ({0})","Auswahl ({0})","Geselecteerd ({0})","Wybrano ({0})","Sélection ({0})","Selezione ({0})"],"已打印 {0} 张面单":["已打印 {0} 张面单","Labels printed · {0}","Etiquetas impresas · {0}","Gedruckte Etiketten · {0}","Afgedrukte labels · {0}","Wydrukowane etykiety · {0}","Étiquettes imprimées · {0}","Etichette stampate · {0}"],"箱件状态已更新，请重新选择。":["箱件状态已更新，请重新选择。","Box status changed. Select again.","El estado de las cajas ha cambiado. Vuelve a seleccionarlas.","Paketstatus geändert. Bitte erneut auswählen.","De doosstatus is gewijzigd. Selecteer opnieuw.","Status paczek się zmienił. Wybierz je ponownie.","Le statut des colis a changé. Sélectionnez-les à nouveau.","Lo stato dei colli è cambiato. Selezionali di nuovo."],"连接并打印":["连接并打印","Connect & print","Conectar e imprimir","Verbinden & drucken","Verbinden en printen","Połącz i drukuj","Connecter et imprimer","Connetti e stampa"],"批量补打":["批量补打","Batch reprint","Reimprimir lote","Stapelnachdruck","Batch herdrukken","Dodruk zbiorczy","Réimprimer le lot","Ristampa lotto"],"连接并补打":["连接并补打","Connect & reprint","Conectar y reimprimir","Verbinden & nachdrucken","Verbinden en herdrukken","Połącz i dodrukuj","Connecter et réimprimer","Connetti e ristampa"],"截止":["截止","Due","Límite","Bis","Uiterlijk","Do","Avant","Entro"],"完成":["完成","Done","Hecho","Erledigt","Klaar","Gotowe","Fait","Fatto"],"线路信息":["线路信息","Route details","Datos de la ruta","Routendetails","Routegegevens","Dane trasy","Détails du trajet","Dettagli percorso"],"面单信息":["面单信息","Label details","Datos de la etiqueta","Etikettdetails","Labelgegevens","Dane etykiety","Détails de l’étiquette","Dettagli etichetta"],"状态":["状态","Status","Estado","Status","Status","Status","Statut","Stato"],"柜号":["柜号","Container no.","N.º de contenedor","Containernr.","Containernr.","Nr kontenera","N° de conteneur","N. container"],"尾程运单号":["尾程运单号","Last-mile tracking no.","N.º de envío (última milla)","Sendungsnr. (letzte Meile)","Zendingsnr. (laatste mijl)","Nr przesyłki (ostatnia mila)","N° de suivi (dernier km)","N. spedizione (ultimo miglio)"],"截止时间":["截止时间","Deadline","Fecha límite","Frist","Deadline","Termin","Date limite","Scadenza"],"完成时间":["完成时间","Completed at","Completado el","Abgeschlossen am","Voltooid op","Ukończono","Terminé le","Completato il"],"登录":["登录","Sign in","Iniciar sesión","Anmelden","Inloggen","Zaloguj się","Se connecter","Accedi"],"退出登录":["退出登录","Sign out","Cerrar sesión","Abmelden","Uitloggen","Wyloguj się","Se déconnecter","Esci"],"确认退出登录？":["确认退出登录？","Sign out now?","¿Cerrar sesión?","Jetzt abmelden?","Nu uitloggen?","Wylogować się?","Se déconnecter ?","Vuoi uscire?"],"退出后需重新登录，打印记录将保留。":["退出后需重新登录，打印记录将保留。","You’ll need to sign in again. Your print history will be saved.","Tendrás que volver a iniciar sesión. Se conservará el historial de impresión.","Sie müssen sich erneut anmelden. Der Druckverlauf bleibt erhalten.","Je moet opnieuw inloggen. De afdrukgeschiedenis blijft bewaard.","Konieczne będzie ponowne logowanie. Historia wydruków zostanie zachowana.","Vous devrez vous reconnecter. L’historique des impressions sera conservé.","Dovrai accedere di nuovo. La cronologia delle stampe verrà conservata."],"账号":["账号","Username","Usuario","Benutzername","Gebruikersnaam","Login","Identifiant","Nome utente"],"密码":["密码","Password","Contraseña","Passwort","Wachtwoord","Hasło","Mot de passe","Password"],"显示密码":["显示密码","Show password","Mostrar contraseña","Passwort anzeigen","Wachtwoord tonen","Pokaż hasło","Afficher le mot de passe","Mostra password"],"隐藏密码":["隐藏密码","Hide password","Ocultar contraseña","Passwort ausblenden","Wachtwoord verbergen","Ukryj hasło","Masquer le mot de passe","Nascondi password"],"请输入账号和密码":["请输入账号和密码","Enter your username and password","Introduce tu usuario y contraseña","Benutzername und Passwort eingeben","Vul je gebruikersnaam en wachtwoord in","Wpisz login i hasło","Saisissez votre identifiant et votre mot de passe","Inserisci nome utente e password"],"账号或密码错误":["账号或密码错误","Incorrect username or password","Usuario o contraseña incorrectos","Benutzername oder Passwort falsch","Onjuiste gebruikersnaam of wachtwoord","Nieprawidłowy login lub hasło","Identifiant ou mot de passe incorrect","Nome utente o password errati"],"记住账号":["记住账号","Remember username","Recordar usuario","Benutzername merken","Gebruikersnaam onthouden","Zapamiętaj login","Mémoriser l’identifiant","Ricorda nome utente"],"请输入账号":["请输入账号","Enter username","Introduce tu usuario","Benutzername eingeben","Vul je gebruikersnaam in","Wpisz login","Saisir l’identifiant","Inserisci nome utente"],"请输入密码":["请输入密码","Enter password","Introduce tu contraseña","Passwort eingeben","Vul je wachtwoord in","Wpisz hasło","Saisir le mot de passe","Inserisci la password"]}
 'use strict'
 // Column order in strings.txt and dialogs.txt is independent of the menu order.
 const languageIds=['zh','en','es','de','nl','pl','fr','it']
@@ -984,6 +1150,7 @@ const dateTime=at=>dateText(at)+' '+time(at)
 const weight=kg=>Number(kg).toLocaleString(locale(),{maximumFractionDigits:2})+' kg'
 // Resolve display names without changing stored order codes or the original label route.
 const productNames=new Map([
+  ['LM-DE-DPD-泛欧','德国-DPD-国际'],
   ['LM-PL-DPD-泛欧','波兰-DPD-国际'],
   ['LM-PL-DPD-本土','波兰-DPD-本土']
 ])
@@ -1049,7 +1216,7 @@ window.addEventListener('resize',placeholders)
 
 
 const nameOfPrinter='Zebra ZD421'
-let state=PCModel.seed(),active='scan',group=0,filter='all',period='all'
+let state=PCModel.seed(),active='login',group=0,filter='all',period='all'
 let online=true,automatic=true,writable=true,busy=false
 let layer='',sheetContent,current,lastFocus,toastTimer
 function storeLocal(){
@@ -1061,9 +1228,10 @@ function loadLocal(){
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey))
     if(saved&&Array.isArray(saved.history)&&Array.isArray(saved.boxes)){
+      const previousCount=saved.boxes.length
       const needsDeadline=saved.boxes.some(b=>b.deadline==null)
       state=PCModel.upgrade(saved)
-      if(needsDeadline)storeLocal()
+      if(needsDeadline||state.boxes.length!==previousCount)storeLocal()
     }
     else storeLocal()
   }catch{writable=false}
@@ -1105,6 +1273,7 @@ function status(r){
   return '<span class="state '+key+'">'+icon(labelIcons[key])+t(labelNames[key])+'</span>'
 }
 paths.parcel='M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v3'
+paths.trackingCode='M2.5 4.5v15M6 5v11.5M9.5 5v11.5M13.5 5v11.5M17 5v11.5M21.5 4.5v15M10.6 5v11.5M18 5v11.5'
 function shipmentTime(r,short=false){
   const ts=r.labelStatus==='applied'?r.at:r.deadline
   const d=new Date(ts)
@@ -1120,8 +1289,8 @@ function row(r){
   const badge=status(r)
   return '<button class="row" data-act="'+(openBox?'pendingBox':'detail')+'" data-val="'+safe(openBox?r.box:r.id)+'">'+
     '<span class="main"><span class="rowTitle"><b class="boxNo" title="'+t('箱号')+'">'+safe(r.box)+'</b>'+shipmentTime(r,true)+'</span>'+
-    '<span class="rowMeta"><span class="shipment"><span class="service" title="'+t('物流产品')+'">'+icon('parcel')+safe(service)+'</span>'+
-    '<span class="tracking" title="'+t('运单号')+'">'+safe(r.tracking)+'</span></span>'+badge+'</span></span></button>'
+    '<span class="rowMeta"><span class="service" title="'+t('物流产品')+'">'+icon('parcel')+safe(service)+'</span>'+
+    '<span class="tracking" title="'+t('转单号')+'">'+icon('trackingCode')+safe(r.tracking)+'</span>'+badge+'</span></span></button>'
 }
 function empty(key){return '<div class="empty">'+icon('history')+t(key)+'</div>'}
 function home(){
@@ -1207,10 +1376,12 @@ function prefs(){
     '<label class="setting languageSetting"><span class="inline">'+globe+t('语言')+'</span><span class="inline">'+currentLanguage()[1]+icon('down')+'</span>'+
     '<select id="settingsLanguage" aria-label="'+t('语言')+'">'+languageOptions()+'</select></label>'+
     '<div class="setting">'+t('当前操作员')+'<span>'+t('李明')+'</span></div></div>'+
+    '<button type="button" class="logoutButton" data-act="logout">'+icon('logout')+t('退出登录')+'</button>'+
     (writable?'':'<p class="warn" role="status">'+t('存储不可用')+'</p>')
 }
 $('prefs').addEventListener('change',e=>{if(e.target.id==='settingsLanguage')setLang(e.target.value)})
 function go(tab='scan'){
+  if(!signedIn)return
   closeSheet()
   active=tab
   for(const id of ['scan','history','settings'])$(id).hidden=id!==tab
@@ -1227,6 +1398,7 @@ function go(tab='scan'){
   placeholders()
 }
 function showTickets(open){
+  if(open&&!signedIn)return
   $('examples').hidden=!open
   $('quickKey').setAttribute('aria-expanded',String(open))
   if(open)$('examples').innerHTML=tickets()
@@ -1351,7 +1523,7 @@ function choose(result){
   })
 }
 function run(code,box='',action='scan',requestId=crypto.randomUUID?.()??Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')){
-  if(busy)return
+  if(!signedIn||busy)return
   code=code.trim().toUpperCase()
   if(!code){notify('请扫描或输入单号',true);$('barcode').focus();return}
   busy=true
@@ -1514,7 +1686,7 @@ function staleBatch(){
   notify('箱件状态已更新，请重新选择。',true)
 }
 function reviewBatch(){
-  if(busy||layer||!selectedBoxes.size)return
+  if(!signedIn||busy||layer||!selectedBoxes.size)return
   const items=queues()[selectedQueue].filter(r=>selectedBoxes.has(r.box))
   if(items.length!==selectedBoxes.size)return staleBatch()
   const reprint=selectedQueue==='printed'
@@ -1528,7 +1700,7 @@ function reviewBatch(){
   })
 }
 function commitBatch(){
-  if(busy||layer!=='batch'||!current?.batch?.length)return
+  if(!signedIn||busy||layer!=='batch'||!current?.batch?.length)return
   busy=true
   try{
     const {batch,reprint}=current
@@ -1559,13 +1731,118 @@ function commitBatch(){
   }finally{busy=false}
 }
 
+// Local operator for the standalone prototype. No password is written to browser storage.
+const sessionKey='xy-pda-session-v1'
+const accountKey='xy-pda-username-v1'
+const operatorLogin='liming'
+let signedIn=false
+paths.logout='M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m6-13 5 5-5 5m5-5H9'
+paths.eye='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0'
+paths.eyeOff='M3 3l18 18M9 5.5A9 9 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 4M6 7a19 19 0 0 0-4 5s3.5 7 10 7a10 10 0 0 0 5-1.4M10 10a3 3 0 0 0 4 4'
+
+function setPasswordVisible(visible){
+  $('loginPassword').type=visible?'text':'password'
+  $('revealPassword').innerHTML=icon(visible?'eyeOff':'eye')
+  $('revealPassword').setAttribute('aria-label',t(visible?'隐藏密码':'显示密码'))
+}
+function clearLoginError(){
+  $('loginError').hidden=true
+  $('loginError').textContent=''
+  for(const id of ['loginAccount','loginPassword'])$(id).removeAttribute('aria-invalid')
+}
+function showLogin(){
+  active='login'
+  $('quickKey').hidden=true
+  for(const id of ['scan','settings','history','pcRoot'])$(id).hidden=true
+  $('pcRoot').replaceChildren()
+  document.querySelector('.stage').hidden=false
+  $('login').hidden=false
+  $('loginForm').reset()
+  $('loginPassword').value=''
+  let remembered=false
+  try{remembered=localStorage.getItem(accountKey)===operatorLogin}catch{}
+  $('rememberAccount').checked=remembered
+  $('loginAccount').value=remembered?operatorLogin:''
+  clearLoginError()
+  translateShell()
+  setPasswordVisible(false)
+  document.title=t('登录')+' · '+t('打印面单')
+  document.querySelector('.authScroll').scrollTop=0
+}
+function enterWorkspace(){
+  signedIn=true
+  $('loginPassword').value=''
+  setPasswordVisible(false)
+  $('login').hidden=true
+  $('quickKey').hidden=false
+  loadLocal()
+  go('scan')
+  render()
+  pcRoute()
+}
+function confirmLogout(){
+  sheet('logout',()=>['确认退出登录？',
+    '<p class="hint">'+t('退出后需重新登录，打印记录将保留。')+'</p>'+
+    '<div class="actions"><button class="secondary" data-act="close">'+t('取消')+'</button>'+
+    '<button class="primary confirmLogout" data-act="signOut">'+t('退出登录')+'</button></div>'])
+}
+function signOut(){
+  if(layer!=='logout')return
+  signedIn=false
+  try{sessionStorage.removeItem(sessionKey)}catch{}
+  closeSheet()
+  hideToast()
+  showTickets(false)
+  for(const id of ['examples','toast','printList','records','prefs'])$(id).replaceChildren()
+  $('barcode').value=''
+  $('query').value=''
+  selectedBoxes.clear()
+  selectedQueue='pending'
+  current=lastFocus=swipeStart=null
+  group=0
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+  showLogin()
+}
+$('revealPassword').addEventListener('click',()=>{
+  setPasswordVisible($('loginPassword').type==='password')
+})
+$('loginAccount').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing&&e.target.value.trim()&&!$('loginPassword').value){
+    e.preventDefault()
+    $('loginPassword').focus()
+  }
+})
+$('loginForm').addEventListener('input',clearLoginError)
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault()
+  if(signedIn)return
+  const account=$('loginAccount').value.trim().toLowerCase()
+  const password=$('loginPassword').value
+  const missing=!account||!password
+  if(missing||account!==operatorLogin||password!=='123456'){
+    const field=!account?$('loginAccount'):$('loginPassword')
+    $('loginError').textContent=t(missing?'请输入账号和密码':'账号或密码错误')
+    $('loginError').hidden=false
+    field.setAttribute('aria-invalid','true')
+    field.focus()
+    if(!missing)field.select()
+    return
+  }
+  try{
+    if($('rememberAccount').checked)localStorage.setItem(accountKey,operatorLogin)
+    else localStorage.removeItem(accountKey)
+  }catch{}
+  try{sessionStorage.setItem(sessionKey,operatorLogin)}catch{}
+  enterWorkspace()
+})
+
 $('scanForm').addEventListener('submit',e=>{e.preventDefault();scanInput($('barcode').value)})
 $('query').addEventListener('input',()=>records(true))
 $('filterRow').addEventListener('change',e=>{period=e.target.value;records(true)})
 $('shade').addEventListener('click',e=>{if(e.target===$('shade'))closeSheet()})
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-act]')
-  if(!btn||busy)return
+  if(!btn||busy||!signedIn)return
   const {act,val}=btn.dataset
   hideToast()
   switch(act){
@@ -1573,6 +1850,8 @@ document.addEventListener('click',e=>{
     case 'queue':switchQueue(val);break
     case 'filter':filter=val;renderFilters();records(true);break
     case 'sync':refresh(true);break
+    case 'logout':confirmLogout();break
+    case 'signOut':signOut();break
     case 'close':if($('shade').classList.contains('paperZoom'))togglePaper();else closeSheet();break
     case 'rescan':closeSheet();$('barcode').value='';break
     case 'printer':printer();break
@@ -1622,6 +1901,7 @@ document.addEventListener('keydown',e=>{
 })
 
 function pcRoute(){
+  if(!signedIn)return
   const root=$('pcRoot')
   const pc=location.hash==='#pc'
   root.hidden=!pc
@@ -1639,16 +1919,26 @@ function pcRoute(){
     else if(layer==='preview')closeSheet()
   }
 }
-loadLocal()
-translateShell()
-render()
-pcRoute()
+let resume=false
+try{resume=sessionStorage.getItem(sessionKey)===operatorLogin}catch{}
+if(resume)enterWorkspace()
+else showLogin()
 window.addEventListener('hashchange',pcRoute)
-window.addEventListener('storage',e=>{if(e.key===storageKey)refresh()})
-window.addEventListener('pageshow',()=>refresh())
+window.addEventListener('storage',e=>{if(signedIn&&e.key===storageKey)refresh()})
+window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    try{
+      if(signedIn!==(sessionStorage.getItem(sessionKey)===operatorLogin)){
+        location.reload()
+        return
+      }
+    }catch{}
+  }
+  if(signedIn)refresh()
+})
 let renderedDate=day()
 setInterval(()=>{
-  if(!document.hidden && renderedDate!==day()){renderedDate=day();render()}
+  if(signedIn&&!document.hidden && renderedDate!==day()){renderedDate=day();render()}
 },5000)
 </script>
 </body>
